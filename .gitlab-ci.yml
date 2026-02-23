@@ -1,0 +1,14 @@
+image: python:3.11-slim
+
+stages:
+  - lint
+
+lint-backend:
+  stage: lint
+  before_script:
+    - cd packages/backend
+    - pip install -r requirements-dev.txt
+    - cd ../..
+  script:
+    - ruff format --check .
+    - ruff check .
